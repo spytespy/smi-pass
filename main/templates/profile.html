@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Мой SMI Pass</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body text-center">
+                <h5>👤 Твоя роль</h5>
+                {% if user.role_assignment and user.role_assignment.role %}
+                    <span class="role-badge role-{{ user.role_assignment.role.color }}" style="font-size: 1.2rem; padding: 8px 20px;">
+                        {{ user.role_assignment.role.name }}
+                    </span>
+                {% else %}
+                    <span class="role-badge role-gray">Нет роли</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h5>Твой прогресс</h5>
+                <h1 class="display-4">{{ progress.current_level }}</h1>
+                <p>Уровень</p>
+                <p>XP: {{ progress.total_xp }}</p>
+                <a href="{% url 'submit_level_request' %}" class="btn btn-warning w-100 mb-2">📤 Подать заявку на повышение уровня</a>
+                <a href="{% url 'submit_quest_request' %}" class="btn btn-primary w-100">📝 Подтвердить выполнение задания</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h5>🎁 Полученные награды</h5>
+                {% for reward in rewards %}
+                    <div class="alert alert-success">🎁 Уровень {{ reward.level }}: {{ reward.reward_text }} {% if reward.reward_code %}<code>{{ reward.reward_code }}</code>{% endif %}</div>
+                {% empty %}
+                    <p>Пока нет наград. Выполняй задания и повышай уровень!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h3>📅 Ежедневные задания</h3>
+        {% for quest in daily_quests %}
+            <div class="card mb-2 quest-card">
+                <div class="card-body">
+                    <h5>{{ quest.title }}</h5>
+                    <p>{{ quest.description }}</p>
+                    <p>🏆 Награда: +{{ quest.xp_reward }} XP</p>
+                    {% if quest.id in daily_completed %}
+                        <span class="badge bg-success">✅ Выполнено (одобрено)</span>
+                    {% else %}
+                        <span class="badge bg-secondary">⏳ Ещё не выполнено</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="col-md-6">
+        <h3>📆 Еженедельные задания</h3>
+        {% for quest in weekly_quests %}
+            <div class="card mb-2 quest-card">
+                <div class="card-body">
+                    <h5>{{ quest.title }}</h5>
+                    <p>{{ quest.description }}</p>
+                    <p>🏆 Награда: +{{ quest.xp_reward }} XP</p>
+                    {% if quest.id in weekly_completed %}
+                        <span class="badge bg-success">✅ Выполнено (одобрено)</span>
+                    {% else %}
+                        <span class="badge bg-secondary">⏳ Ещё не выполнено</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5>💡 Как получить уровни?</h5>
+                <p>1. Выполни задание в реальной жизни<br>
+                2. Нажми "Подтвердить выполнение задания" и пришли доказательство<br>
+                3. Администратор проверит и начислит XP<br>
+                4. Когда наберёшь достаточно XP, подай заявку на повышение уровня</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .role-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    .role-green { background: #2d8c2a; color: white; }
+    .role-lightpink { background: #ffb6c1; color: #1a1a2e; }
+    .role-pink { background: #ff8fa3; color: #1a1a2e; }
+    .role-red { background: #dc3545; color: white; }
+    .role-gray { background: #6c757d; color: white; }
+</style>
+{% endblock %}

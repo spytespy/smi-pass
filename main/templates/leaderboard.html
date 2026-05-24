@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🏆 Таблица лидеров SMI Pass</h2>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Игрок</th>
+                        <th>Роль</th>
+                        <th>Уровень</th>
+                        <th>XP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for player in leaderboard %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <strong>{{ player.user.username }}</strong>
+                        </td>
+                        <td>
+                            {% if player.role %}
+                                <span class="role-badge role-{{ player.role.color }}">
+                                    {{ player.role.name }}
+                                </span>
+                            {% else %}
+                                <span class="role-badge role-gray">Нет роли</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">{{ player.level }}</span>
+                        </td>
+                        <td>{{ player.xp }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">Нет игроков</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .role-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .role-green { background: #2d8c2a; color: white; }
+    .role-lightpink { background: #ffb6c1; color: #1a1a2e; }
+    .role-pink { background: #ff8fa3; color: #1a1a2e; }
+    .role-red { background: #dc3545; color: white; }
+    .role-gray { background: #6c757d; color: white; }
+</style>
+{% endblock %}

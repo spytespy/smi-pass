@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1 class="display-4">Добро пожаловать в SMI Pass!</h1>
+    <p class="lead fw-bold text-white">Выполняй задания, получай уровни и награды</p>
+    
+    <div class="row mt-4">
+        <div class="col-md-6 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <h5>🏆 Соревнуйся с друзьями!</h5>
+                    <a href="{% url 'leaderboard' %}" class="btn btn-warning btn-lg">Таблица лидеров</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if user.is_authenticated %}
+        <div class="alert alert-info mt-4">
+            Твой текущий уровень: <strong>{{ progress.current_level }}</strong><br>
+            Всего XP: <strong>{{ progress.total_xp }}</strong>
+        </div>
+        <a href="{% url 'profile' %}" class="btn btn-primary btn-lg">Перейти к заданиям</a>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-success btn-lg">Начать</a>
+    {% endif %}
+</div>
+{% endblock %}

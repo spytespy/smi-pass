@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>📈 Подать заявку на повышение уровня</h4>
+            </div>
+            <div class="card-body">
+                <p>Твой текущий уровень: <strong>{{ current_level }}</strong></p>
+                <p class="text-muted">⚠️ Уровень повысится только после проверки и одобрения администратором.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-warning">📤 Отправить заявку</button>
+                    <a href="{% url 'profile' %}" class="btn btn-secondary">Назад</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

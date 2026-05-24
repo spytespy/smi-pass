@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>👥 Список игроков</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Имя игрока</th>
+            <th>Уровень SMI Pass</th>
+            <th>Всего XP</th>
+            <th>Дата регистрации</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user_data in users %}
+        <tr>
+            <td>{{ user_data.user.username }}</td>
+            <td>{{ user_data.current_level }}</td>
+            <td>{{ user_data.total_xp }}</td>
+            <td>{{ user_data.user.date_joined|date:"d.m.Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>👑 Управление ролями</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-5">
+                    <select name="user_id" class="form-control" required>
+                        <option value="">Выбери игрока</option>
+                        {% for u in users %}
+                        <option value="{{ u.user.id }}">
+                            {{ u.user.username }} (текущая роль: {{ u.role.name|default:"Нет роли" }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <select name="role_id" class="form-control">
+                        <option value="">Без роли</option>
+                        {% for role in roles %}
+                        <option value="{{ role.id }}">{{ role.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Выдать роль</button>
+                </div>
+            </div>
+        </form>
+        
+        <hr>
+        
+        <h4>Текущие роли игроков</h4>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Игрок</th>
+                        <th>Роль</th>
+                        <th>Кто выдал</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.user.username }}</td>
+                        <td>
+                            {% if u.role %}
+                                <span class="role-badge role-{{ u.role.color }}">{{ u.role.name }}</span>
+                            {% else %}
+                                <span class="role-badge role-gray">Нет роли</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ u.user.role_assignment.assigned_by|default:"—" }}</td>
+                        <td>{{ u.user.role_assignment.assigned_at|date:"d.m.Y"|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .role-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    .role-green { background: #2d8c2a; color: white; }
+    .role-lightpink { background: #ffb6c1; color: #1a1a2e; }
+    .role-pink { background: #ff8fa3; color: #1a1a2e; }
+    .role-red { background: #dc3545; color: white; }
+    .role-gray { background: #6c757d; color: white; }
+</style>
+{% endblock %}
